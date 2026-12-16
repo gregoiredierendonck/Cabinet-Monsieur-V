@@ -4,7 +4,7 @@
   var mark = document.querySelector('.site-header .logo--fx .wordmark');
   if (!mark || !window.matchMedia) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var running = false, PAD = 90, STEP = 2, DURATION = 950;
+  var running = false, PAD = 30, STEP = 1.5, DURATION = 1400;
 
   function rasterize(dpr) {
     var r = mark.getBoundingClientRect();
@@ -43,9 +43,9 @@
     var cx = R.w / 2, cy = R.h / 2;
     R.pts.forEach(function (p) {
       var dx = p.x - cx, dy = p.y - cy, a = Math.random() * Math.PI * 2;
-      p.vx = dx * (0.55 + Math.random() * 0.5) + Math.cos(a) * (8 + Math.random() * 26);
-      p.vy = dy * (1.4 + Math.random() * 1.4) + Math.sin(a) * (8 + Math.random() * 26);
-      p.d = Math.random() * 0.12;            // léger décalage pour un éclat moins mécanique
+      p.vx = dx * (0.06 + Math.random() * 0.06) + Math.cos(a) * (1 + Math.random() * 3);
+      p.vy = dy * (0.25 + Math.random() * 0.2) + Math.sin(a) * (1 + Math.random() * 3);
+      p.d = Math.random() * 0.06;            // léger décalage pour un éclat moins mécanique
     });
     var cv = document.createElement('canvas');
     cv.className = 'fx-canvas'; cv.setAttribute('aria-hidden', 'true');
@@ -61,9 +61,9 @@
       for (var i = 0; i < R.pts.length; i++) {
         var p = R.pts[i];
         var u = Math.min(Math.max((t - p.d) / (1 - p.d), 0), 1);
-        var k = Math.sin(Math.PI * u); k = k * k * (3 - 2 * k);   // aller-retour adouci
-        var size = STEP * (1 + 1.6 * k);                          // les pixels « gonflent »
-        ctx.globalAlpha = 1 - 0.35 * k;
+        var k = 0.5 - 0.5 * Math.cos(2 * Math.PI * u);           // aller-retour très doux, sans rebond
+        var size = STEP * (1 + 0.7 * k);                          // les pixels « gonflent »
+        ctx.globalAlpha = 1 - 0.2 * k;
         ctx.fillRect(p.x + p.vx * k - size / 2 + STEP / 2, p.y + p.vy * k - size / 2 + STEP / 2, size, size);
       }
       if (t < 1) requestAnimationFrame(frame);
