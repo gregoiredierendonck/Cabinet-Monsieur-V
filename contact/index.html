@@ -48,9 +48,10 @@
 <div class="field"><label for="c-phone">Téléphone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
 </div>
 <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
-<p class="note" style="margin:0">Le bouton ouvre votre messagerie avec votre message prêt à être envoyé à contact@lecabinetdemonsieurv.com.</p>
+<p class="note" id="c-note" style="margin:0">Le bouton ouvre votre messagerie avec votre message prêt à être envoyé à contact@lecabinetdemonsieurv.com.</p>
+<p class="alert" id="c-ok" role="status" hidden>Merci, votre message a bien été envoyé. Nous vous répondrons rapidement.</p>
 <p class="error" id="c-error" role="alert" hidden></p>
-<div><button class="btn btn--solid" type="submit">Envoyer</button></div>
+<div><button class="btn btn--solid" type="submit" id="c-submit">Envoyer</button></div>
 </form>
 </section>
 </main>
@@ -64,16 +65,39 @@
 <div class="legal"><span>© Le Cabinet de Monsieur Vanderkoeken — association LABO3G</span><a href="../confidentialite/">Politique de confidentialité</a><a href="../cookies/">Cookies</a></div>
 </div>
 </footer>
-<script>
-document.getElementById('contact-form').addEventListener('submit', function (e) {
+<script type="module">
+import { WEB3FORMS_KEY } from '../assets/js/config.js?v=6';
+const f = document.getElementById('contact-form'), err = document.getElementById('c-error');
+const ok = document.getElementById('c-ok'), btn = document.getElementById('c-submit');
+if (WEB3FORMS_KEY) document.getElementById('c-note').hidden = true;
+f.addEventListener('submit', async (e) => {
   e.preventDefault();
-  var f = e.target, err = document.getElementById('c-error');
+  ok.hidden = true;
   if (!f.last.value.trim() || !f.email.checkValidity() || !f.email.value.trim() || !f.message.value.trim()) {
     err.textContent = 'Merci de renseigner votre nom, une adresse e-mail valide et votre message.'; err.hidden = false; return;
   }
   err.hidden = true;
-  var body = f.message.value + '\n\n' + [f.first.value, f.last.value].join(' ').trim() + '\n' + f.email.value + (f.phone.value ? '\n' + f.phone.value : '');
-  location.href = 'mailto:contact@lecabinetdemonsieurv.com?subject=' + encodeURIComponent('Message depuis le site') + '&body=' + encodeURIComponent(body);
+  const name = [f.first.value, f.last.value].join(' ').trim();
+  if (!WEB3FORMS_KEY) {
+    const body = f.message.value + '\n\n' + name + '\n' + f.email.value + (f.phone.value ? '\n' + f.phone.value : '');
+    location.href = 'mailto:contact@lecabinetdemonsieurv.com?subject=' + encodeURIComponent('Message depuis le site') + '&body=' + encodeURIComponent(body);
+    return;
+  }
+  btn.disabled = true; btn.textContent = 'Envoi en cours…';
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: 'Message depuis le site du Cabinet', from_name: 'Site du Cabinet',
+        name, email: f.email.value.trim(), phone: f.phone.value.trim(), message: f.message.value.trim(), botcheck: '' })
+    });
+    const j = await r.json();
+    if (!r.ok || !j.success) throw new Error();
+    f.reset(); ok.hidden = false;
+  } catch {
+    err.textContent = 'Le message n’a pas pu être envoyé. Merci de réessayer, ou d’écrire directement à contact@lecabinetdemonsieurv.com.'; err.hidden = false;
+  } finally {
+    btn.disabled = false; btn.textContent = 'Envoyer';
+  }
 });
 </script>
 </body>

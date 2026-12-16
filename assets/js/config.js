@@ -8,3 +8,8 @@ export const SUPABASE_ANON_KEY = '';
 
 export const PRICE_PER_PERSON = 5;
 export const MAX_PEOPLE = 2;
+
+// Formulaire de contact : clé d'accès Web3Forms (web3forms.com), liée à l'adresse qui reçoit les messages.
+// Vide : le bouton « Envoyer » ouvre la messagerie du visiteur. Renseignée : le message part directement depuis le site.
+// Cette clé est publique par conception (elle ne permet que d'envoyer des messages vers l'adresse choisie).
+export const WEB3FORMS_KEY = '';

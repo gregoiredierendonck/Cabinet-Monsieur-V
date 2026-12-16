@@ -35,6 +35,18 @@ La règle « 2 personnes maximum par créneau » est garantie par la base (fonct
 
 Sur l'offre gratuite, Supabase met un projet en pause après une semaine sans activité : le workflow `.github/workflows/keepalive.yml` l'interroge chaque jour une fois `config.js` renseigné.
 
+## Mise en ligne sur lecabinetdemonsieurv.com — liste de contrôle
+
+1. **Formulaire de contact (envoi direct)**
+   - Aller sur https://web3forms.com, saisir `contact@lecabinetdemonsieurv.com` et demander une clé d'accès (« Create Access Key »).
+   - La clé arrive par e-mail sur cette adresse : la copier dans `assets/js/config.js`, ligne `WEB3FORMS_KEY = '…'`.
+   - Pousser la modification : le bouton « Envoyer » envoie alors le message directement, sans ouvrir la messagerie du visiteur.
+   - Ajouter Web3Forms comme prestataire dans la politique de confidentialité (transmission des messages).
+   - Faire un essai depuis la page Contact et vérifier la réception (penser aux courriers indésirables).
+2. **Réservations** : renseigner `SUPABASE_URL` et `SUPABASE_ANON_KEY` (voir plus haut) et créer les comptes administrateurs.
+3. **Nom de domaine** : dans GitHub › Settings › Pages, saisir `lecabinetdemonsieurv.com` comme domaine personnalisé, puis, chez le registraire du domaine, faire pointer les enregistrements DNS vers GitHub Pages (4 enregistrements A et un CNAME `www`, valeurs indiquées dans la documentation GitHub Pages). Cocher « Enforce HTTPS » une fois le certificat émis.
+4. **Politique de confidentialité** : compléter les mentions entre crochets (durée de conservation, région d'hébergement, date de mise en ligne).
+
 ## À venir
 
 - E-mails de confirmation et lien d'annulation (Supabase Edge Function + Resend).
