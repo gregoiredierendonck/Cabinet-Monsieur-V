@@ -1,5 +1,5 @@
-import { DEMO, getSlots, book, ymd, frDate, frTime } from './store.js?v=4';
-import { PRICE_PER_PERSON } from './config.js?v=4';
+import { DEMO, getSlots, book, ymd, frDate, frTime } from './store.js?v=5';
+import { PRICE_PER_PERSON } from './config.js?v=5';
 
 const $ = (id) => document.getElementById(id);
 const DOW = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'];
@@ -64,16 +64,30 @@ function renderCal() {
     }
     cal.append(b);
   }
-  if (!byDay.size) {
-    $('slot-title').textContent = 'Aucune date ouverte ce mois-ci. Consultez le mois suivant.';
-  } else if (!selDay) {
-    $('slot-title').textContent = 'Sélectionnez une date dans le calendrier';
-  }
+  $('cal-note').textContent = byDay.size ? '' : 'Aucune date ouverte ce mois-ci. Consultez le mois suivant.';
 }
+
+const dlg = $('dlg');
+function openDialog() {
+  $('step-book').hidden = false; $('confirm').hidden = true;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
+function closeDialog() { if (dlg.open) dlg.close(); }
+let booked = false;
+dlg.addEventListener('close', async () => {
+  selSlot = null; $('form').hidden = true;
+  if (booked) { booked = false; selDay = null; $('form').reset(); await load(); }
+  else { selDay = null; renderCal(); }
+});
+$('dlg-close').addEventListener('click', closeDialog);
+// clic sur le fond assombri : ferme la fenêtre
+dlg.addEventListener('click', (e) => { if (e.target === dlg) closeDialog(); });
 
 function selectDay(k) {
   selDay = k; selSlot = null;
   $('form').hidden = true;
+  $('form-error').hidden = true;
   renderCal();
   const slots = byDay.get(k) || [];
   $('slot-title').textContent = frDate(new Date(slots[0].starts_at));
@@ -89,6 +103,7 @@ function selectDay(k) {
     b.addEventListener('click', () => selectSlot(s, b));
     box.append(b);
   }
+  openDialog();
 }
 
 function selectSlot(s, btn) {
@@ -103,7 +118,7 @@ function selectSlot(s, btn) {
   updatePrice();
   $('form-error').hidden = true;
   $('form').hidden = false;
-  $('form').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  dlg.scrollTo({ top: $('form').offsetTop - 24, behavior: 'smooth' });
 }
 
 const totalHtml = (n) => `<span class="lbl">Total à régler sur place</span><span class="amt">${n * PRICE_PER_PERSON} €</span>
@@ -129,24 +144,21 @@ $('form').addEventListener('submit', async (e) => {
     const t = new Date(selSlot.starts_at);
     $('confirm-text').textContent = `${vals.first}, nous vous attendons le ${frDate(t)} à ${frTime(t)}, pour ${people === 1 ? 'une personne' : 'deux personnes'}.`;
     $('confirm-total').innerHTML = totalHtml(people);
-    $('form').hidden = true; $('step-slot').hidden = true;
-    $('confirm').hidden = false; $('confirm').focus();
-    f.reset();
+    booked = true;
+    $('step-book').hidden = true;
+    $('confirm').hidden = false; dlg.scrollTop = 0; $('confirm').focus();
   } catch (ex) {
-    err.textContent = ex.message || 'La réservation n’a pas pu être enregistrée.'; err.hidden = false;
+    const msg = ex.message || 'La réservation n’a pas pu être enregistrée.';
     await load(); if (selDay && byDay.has(selDay)) selectDay(selDay);
+    err.textContent = msg; err.hidden = false;
   } finally {
     btn.disabled = false; btn.textContent = 'Confirmer la réservation';
   }
 });
 
-$('again').addEventListener('click', async () => {
-  $('confirm').hidden = true; $('step-slot').hidden = false;
-  selDay = null; selSlot = null; $('slots').innerHTML = '';
-  await load();
-});
-$('prev').addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); selDay = null; $('slots').innerHTML = ''; $('form').hidden = true; load(); });
-$('next').addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); selDay = null; $('slots').innerHTML = ''; $('form').hidden = true; load(); });
+$('again').addEventListener('click', closeDialog);
+$('prev').addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); selDay = null; load(); });
+$('next').addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); selDay = null; load(); });
 
 // Ouvre directement le premier mois qui a des dates disponibles.
 (async function init() {

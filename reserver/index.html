@@ -9,14 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
-<link rel="stylesheet" href="../assets/css/site.css?v=4">
+<link rel="stylesheet" href="../assets/css/site.css?v=5">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="site-header">
 <div class="wrap bar">
-<a class="logo" href="../index.html" aria-label="Le Cabinet de Monsieur Vanderkoeken — accueil"><img src="../assets/img/symbole-simple.svg" alt=""><span class="wordmark"><small>LE CABINET DE</small><span>MONSIEUR</span><span>VANDERKOEKEN</span></span></a>
-<nav class="nav" aria-label="Navigation principale"><a href="../index.html">Accueil</a><a href="../contact/">Contactez-nous</a><a class="nav-cta" href="../reserver/" aria-current="page">Réserver votre visite</a></nav>
+<a class="logo" href="../index.html" aria-label="Le Cabinet de Monsieur Vanderkoeken — accueil"><span class="wordmark"><small>LE CABINET DE</small><span>MONSIEUR</span><span>VANDERKOEKEN</span></span></a>
+<nav class="nav" aria-label="Navigation principale"><a href="../index.html">Accueil</a><a href="../reserver/" aria-current="page">Réserver votre visite</a><a href="../contact/">Contactez-nous</a></nav>
 </div>
 </header>
 <main id="contenu">
@@ -24,35 +24,42 @@
 <span class="eyebrow">Réserver votre visite</span>
 <h1 class="display h1">Choisissez votre créneau</h1>
 <p class="lead">Le cabinet est ouvert les premiers et troisièmes samedis du mois (sauf juillet et août), de 10 heures à 18 heures. Chaque créneau dure 30 minutes et accueille deux personnes au maximum.</p>
-<div class="price-card" aria-label="Tarif">
-<img src="../assets/img/icons/piece.svg" alt="" width="64" height="64">
-<div><p class="price-big display">5 € <span>par personne</span></p>
-<p class="price-sub">À régler <strong>sur place, en espèces</strong>, le jour de votre visite. Aucun paiement en ligne.</p>
-<p class="note" style="margin:0">Ce montant vaut adhésion à l’association loi 1901 « LABO3G », propriétaire du Cabinet de Monsieur Vanderkoeken.</p></div>
+<div class="price-band" aria-label="Tarif">
+<img src="../assets/img/icons/piece.svg" alt="" width="44" height="44">
+<p class="price-big display">5 € <span>par personne</span></p>
+<p class="price-sub">À régler <strong>sur place, en espèces</strong>, le jour de la visite. Aucun paiement en ligne.</p>
+<p class="price-note">Ce montant vaut adhésion à l’association loi 1901 « LABO3G », propriétaire du Cabinet.</p>
 </div>
 <p class="alert alert--demo" id="demo-banner" hidden>Version de démonstration : les réservations sont enregistrées uniquement dans ce navigateur et ne sont pas transmises au Cabinet.</p>
 </section>
 
 <section class="wrap booking" aria-label="Réservation">
-<div class="cal-col">
 <div class="cal-head">
 <button class="cal-nav" type="button" id="prev" aria-label="Mois précédent">‹</button>
 <span class="month" id="month" aria-live="polite"></span>
 <button class="cal-nav" type="button" id="next" aria-label="Mois suivant">›</button>
 </div>
 <div class="cal" id="cal" role="grid" aria-label="Dates d’ouverture"></div>
-<div class="legend"><span><i></i>Date ouverte</span><span><i class="f"></i>Complet</span></div>
-<p class="error" id="load-error" hidden></p>
+<div class="cal-foot">
+<div class="legend"><span><i></i>Date ouverte : cliquez pour choisir un horaire</span><span><i class="f"></i>Complet</span></div>
+<p class="cal-note" id="cal-note" aria-live="polite"></p>
 </div>
+<p class="error" id="load-error" hidden></p>
+</section>
 
-<div class="form-col">
-<div id="step-slot">
-<p class="eyebrow" id="slot-title">Sélectionnez une date dans le calendrier</p>
+<dialog class="modal" id="dlg" aria-labelledby="slot-title">
+<button class="modal-close" type="button" id="dlg-close" aria-label="Fermer">×</button>
+<div id="step-book" class="modal-body">
+<span class="eyebrow">Réserver votre visite</span>
+<h2 class="display h3" id="slot-title"></h2>
 <p class="price-line"><img src="../assets/img/icons/piece.svg" alt="" width="28" height="28">5 € par personne · à régler sur place en espèces</p>
-<div class="slots" id="slots" style="margin-top:16px"></div>
+<div>
+<p class="step-label">1. Choisissez un horaire</p>
+<div class="slots" id="slots"></div>
 </div>
 
 <form id="form" hidden novalidate>
+<p class="step-label">2. Vos informations</p>
 <div class="summary"><span class="eyebrow">Votre créneau</span><strong id="summary"></strong></div>
 <fieldset class="field" style="border:0;padding:0;margin:0">
 <legend>Nombre de visiteurs</legend>
@@ -73,17 +80,17 @@
 <p class="error" id="form-error" role="alert" hidden></p>
 <div><button class="btn btn--solid" type="submit" id="submit">Confirmer la réservation</button></div>
 </form>
+</div>
 
-<div class="confirm" id="confirm" hidden tabindex="-1">
+<div class="confirm modal-body" id="confirm" hidden tabindex="-1">
 <img src="../assets/img/symbole.svg" alt="">
 <h2 class="display h3">Votre visite est réservée</h2>
 <p id="confirm-text" style="margin:0"></p>
 <div class="total" id="confirm-total"></div>
 <p class="note" style="margin:0">Merci de vous présenter quelques minutes avant l’heure au 15 rue de Lannoy, 59800 Lille. En cas d’empêchement, prévenez-nous à <a href="mailto:contact@lecabinetdemonsieurv.com">contact@lecabinetdemonsieurv.com</a>.</p>
-<button class="btn" type="button" id="again">Faire une autre réservation</button>
+<button class="btn" type="button" id="again">Fermer</button>
 </div>
-</div>
-</section>
+</dialog>
 </main>
 <footer class="site-footer">
 <div class="wrap">
@@ -95,6 +102,6 @@
 <div class="legal"><span>© Le Cabinet de Monsieur Vanderkoeken — association LABO3G</span><a href="../confidentialite/">Politique de confidentialité</a><a href="../cookies/">Cookies</a></div>
 </div>
 </footer>
-<script type="module" src="../assets/js/reserver.js?v=4"></script>
+<script type="module" src="../assets/js/reserver.js?v=5"></script>
 </body>
 </html>

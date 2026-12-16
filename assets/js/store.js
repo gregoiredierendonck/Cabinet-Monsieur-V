@@ -1,5 +1,5 @@
 // Couche d'accès aux données : Supabase si configuré, sinon démonstration locale.
-import { SUPABASE_URL, SUPABASE_ANON_KEY, MAX_PEOPLE } from './config.js?v=4';
+import { SUPABASE_URL, SUPABASE_ANON_KEY, MAX_PEOPLE } from './config.js?v=5';
 
 export const DEMO = !(SUPABASE_URL && SUPABASE_ANON_KEY);
 
