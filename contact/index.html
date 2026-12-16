@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Le Cabinet de Monsieur Vanderkoeken</title>
+<meta name="description" content="Horaires, adresse et contact du Cabinet de Monsieur Vanderkoeken, 15 rue de Lannoy à Lille.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="wordmark" href="../index.html" aria-label="Le Cabinet de Monsieur Vanderkoeken — accueil"><small>LE CABINET DE</small><span>MONSIEUR VANDERKOEKEN</span></a>
+<nav class="nav" aria-label="Navigation principale"><a href="../index.html#cabinet">Le cabinet</a><a href="../index.html#visite">La visite</a><a href="../contact/" aria-current="page">Contact</a><a class="nav-cta" href="../reserver/">Réserver</a></nav>
+</div>
+</header>
+<main id="contenu">
+<section class="wrap page-head">
+<span class="eyebrow">Envie de discuter ?</span>
+<h1 class="display h1">Contactez-nous</h1>
+</section>
+<section class="wrap contact">
+<div class="info">
+<div><span class="eyebrow">Horaires d’ouverture</span><p style="margin:0">Le cabinet est ouvert les 1<sup>ers</sup> et 3<sup>es</sup> samedis du mois de 10 h à 18 h (hors juillet et août), uniquement sur réservation.</p></div>
+<div><span class="eyebrow">Adresse</span><p style="margin:0">15 rue de Lannoy<br>59800 Lille<br>France</p><a href="https://maps.app.goo.gl/JKLx4jCD7iv4GhLr9" target="_blank" rel="noopener">Ouvrir le plan</a></div>
+<div><span class="eyebrow">Nous écrire</span><a href="mailto:contact@lecabinetdemonsieurv.com">contact@lecabinetdemonsieurv.com</a></div>
+</div>
+<form id="contact-form" novalidate>
+<div class="grid-2">
+<div class="field"><label for="c-last">Nom</label><input id="c-last" name="last" autocomplete="family-name" required></div>
+<div class="field"><label for="c-first">Prénom</label><input id="c-first" name="first" autocomplete="given-name"></div>
+<div class="field"><label for="c-email">E-mail</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="c-phone">Téléphone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
+</div>
+<div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
+<p class="note" style="margin:0">Le bouton ouvre votre messagerie avec votre message prêt à être envoyé à contact@lecabinetdemonsieurv.com.</p>
+<p class="error" id="c-error" role="alert" hidden></p>
+<div><button class="btn btn--solid" type="submit">Envoyer</button></div>
+</form>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="cols">
+<div class="brand"><img src="../assets/img/symbole-simple.svg" alt=""><a class="wordmark" href="../index.html"><small>LE CABINET DE</small><span>MONSIEUR VANDERKOEKEN</span></a></div>
+<div class="col"><span class="eyebrow">Nous rendre visite</span><p>Le Cabinet de Monsieur Vanderkoeken<br>15 rue de Lannoy<br>59800 Lille</p></div>
+<div class="col"><span class="eyebrow">Nous écrire</span><a href="mailto:contact@lecabinetdemonsieurv.com">contact@lecabinetdemonsieurv.com</a></div>
+</div>
+<div class="legal"><span>© Le Cabinet de Monsieur Vanderkoeken — association LABO3G</span><a href="../confidentialite/">Politique de confidentialité</a><a href="../cookies/">Cookies</a></div>
+</div>
+</footer>
+<script>
+document.getElementById('contact-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target, err = document.getElementById('c-error');
+  if (!f.last.value.trim() || !f.email.checkValidity() || !f.email.value.trim() || !f.message.value.trim()) {
+    err.textContent = 'Merci de renseigner votre nom, une adresse e-mail valide et votre message.'; err.hidden = false; return;
+  }
+  err.hidden = true;
+  var body = f.message.value + '\n\n' + [f.first.value, f.last.value].join(' ').trim() + '\n' + f.email.value + (f.phone.value ? '\n' + f.phone.value : '');
+  location.href = 'mailto:contact@lecabinetdemonsieurv.com?subject=' + encodeURIComponent('Message depuis le site') + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>

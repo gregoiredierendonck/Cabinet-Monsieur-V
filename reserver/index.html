@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réserver votre visite — Le Cabinet de Monsieur Vanderkoeken</title>
+<meta name="description" content="Réservez un créneau de 30 minutes pour visiter le Cabinet de Monsieur Vanderkoeken, à Lille. Deux personnes maximum par créneau, paiement sur place.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="wordmark" href="../index.html" aria-label="Le Cabinet de Monsieur Vanderkoeken — accueil"><small>LE CABINET DE</small><span>MONSIEUR VANDERKOEKEN</span></a>
+<nav class="nav" aria-label="Navigation principale"><a href="../index.html#cabinet">Le cabinet</a><a href="../index.html#visite">La visite</a><a href="../contact/">Contact</a><a class="nav-cta" href="../reserver/" aria-current="page">Réserver</a></nav>
+</div>
+</header>
+<main id="contenu">
+<section class="wrap page-head">
+<span class="eyebrow">Réserver votre visite</span>
+<h1 class="display h1">Choisissez votre créneau</h1>
+<p class="lead">Le cabinet est ouvert les premiers et troisièmes samedis du mois (sauf juillet et août), de 10 heures à 18 heures. Chaque créneau dure 30 minutes et accueille deux personnes au maximum.</p>
+<p class="note">Prix unique de 5 € par personne, à régler sur place en espèces. Il vaut adhésion à l’association loi 1901 « LABO3G », propriétaire du Cabinet de Monsieur Vanderkoeken.</p>
+<p class="alert alert--demo" id="demo-banner" hidden>Version de démonstration : les réservations sont enregistrées uniquement dans ce navigateur et ne sont pas transmises au Cabinet.</p>
+</section>
+
+<section class="wrap booking" aria-label="Réservation">
+<div class="cal-col">
+<div class="cal-head">
+<button class="cal-nav" type="button" id="prev" aria-label="Mois précédent">‹</button>
+<span class="month" id="month" aria-live="polite"></span>
+<button class="cal-nav" type="button" id="next" aria-label="Mois suivant">›</button>
+</div>
+<div class="cal" id="cal" role="grid" aria-label="Dates d’ouverture"></div>
+<div class="legend"><span><i></i>Date ouverte</span><span><i class="f"></i>Complet</span></div>
+<p class="error" id="load-error" hidden></p>
+</div>
+
+<div class="form-col">
+<div id="step-slot">
+<p class="eyebrow" id="slot-title">Sélectionnez une date dans le calendrier</p>
+<div class="slots" id="slots" style="margin-top:16px"></div>
+</div>
+
+<form id="form" hidden novalidate>
+<div class="summary"><span class="eyebrow">Votre créneau</span><strong id="summary"></strong></div>
+<fieldset class="field" style="border:0;padding:0;margin:0">
+<legend>Nombre de visiteurs</legend>
+<div class="people" style="margin-top:8px">
+<label><input type="radio" name="people" value="1" checked><span>1 personne</span></label>
+<label><input type="radio" name="people" value="2" id="people-2"><span>2 personnes</span></label>
+</div>
+</fieldset>
+<div class="grid-2">
+<div class="field"><label for="first">Prénom</label><input id="first" name="first" autocomplete="given-name" required></div>
+<div class="field"><label for="last">Nom</label><input id="last" name="last" autocomplete="family-name" required></div>
+<div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="phone">Téléphone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+</div>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<label class="check"><input type="checkbox" name="consent" required><span>J’accepte que mes coordonnées soient utilisées uniquement pour gérer ma réservation (voir la <a href="../confidentialite/">politique de confidentialité</a>).</span></label>
+<p class="note" id="price"></p>
+<p class="error" id="form-error" role="alert" hidden></p>
+<div><button class="btn btn--solid" type="submit" id="submit">Confirmer la réservation</button></div>
+</form>
+
+<div class="confirm" id="confirm" hidden tabindex="-1">
+<img src="../assets/img/symbole.svg" alt="">
+<h2 class="display h3">Votre visite est réservée</h2>
+<p id="confirm-text" style="margin:0"></p>
+<p class="note" style="margin:0">Paiement sur place, en espèces. Merci de vous présenter quelques minutes avant l’heure au 15 rue de Lannoy, 59800 Lille. En cas d’empêchement, prévenez-nous à <a href="mailto:contact@lecabinetdemonsieurv.com">contact@lecabinetdemonsieurv.com</a>.</p>
+<button class="btn" type="button" id="again">Faire une autre réservation</button>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="cols">
+<div class="brand"><img src="../assets/img/symbole-simple.svg" alt=""><a class="wordmark" href="../index.html"><small>LE CABINET DE</small><span>MONSIEUR VANDERKOEKEN</span></a></div>
+<div class="col"><span class="eyebrow">Nous rendre visite</span><p>Le Cabinet de Monsieur Vanderkoeken<br>15 rue de Lannoy<br>59800 Lille</p></div>
+<div class="col"><span class="eyebrow">Nous écrire</span><a href="mailto:contact@lecabinetdemonsieurv.com">contact@lecabinetdemonsieurv.com</a></div>
+</div>
+<div class="legal"><span>© Le Cabinet de Monsieur Vanderkoeken — association LABO3G</span><a href="../confidentialite/">Politique de confidentialité</a><a href="../cookies/">Cookies</a></div>
+</div>
+</footer>
+<script type="module" src="../assets/js/reserver.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+import { DEMO, getSlots, book, ymd, frDate, frTime } from './store.js';
+import { PRICE_PER_PERSON } from './config.js';
+
+const $ = (id) => document.getElementById(id);
+const DOW = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'];
+const MONTHS_AHEAD = 6;
+
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const minMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+const maxMonth = new Date(today.getFullYear(), today.getMonth() + MONTHS_AHEAD, 1);
+let view = new Date(minMonth);
+let byDay = new Map();   // 'YYYY-MM-DD' -> créneaux
+let selDay = null, selSlot = null;
+
+if (DEMO) $('demo-banner').hidden = false;
+
+async function load() {
+  const from = new Date(view), to = new Date(view.getFullYear(), view.getMonth() + 1, 1);
+  $('load-error').hidden = true;
+  try {
+    const now = new Date();
+    const slots = (await getSlots(from, to)).filter((s) => new Date(s.starts_at) > now);
+    byDay = new Map();
+    for (const s of slots) {
+      const k = ymd(new Date(s.starts_at));
+      if (!byDay.has(k)) byDay.set(k, []);
+      byDay.get(k).push(s);
+    }
+  } catch (e) {
+    byDay = new Map();
+    $('load-error').textContent = 'Les créneaux n’ont pas pu être chargés. Merci de réessayer dans un instant.';
+    $('load-error').hidden = false;
+  }
+  renderCal();
+}
+
+function renderCal() {
+  $('month').textContent = view.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+  $('prev').disabled = view <= minMonth;
+  $('next').disabled = view >= maxMonth;
+  const cal = $('cal');
+  cal.innerHTML = '';
+  DOW.forEach((d) => { const e = document.createElement('div'); e.className = 'dow'; e.textContent = d; cal.append(e); });
+  const first = new Date(view);
+  const offset = (first.getDay() + 6) % 7;
+  for (let i = 0; i < offset; i++) { const e = document.createElement('div'); e.className = 'empty'; cal.append(e); }
+  const days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+  for (let d = 1; d <= days; d++) {
+    const date = new Date(view.getFullYear(), view.getMonth(), d);
+    const k = ymd(date);
+    const slots = byDay.get(k);
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = d;
+    const label = date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    if (slots && slots.some((s) => s.remaining > 0)) {
+      b.className = 'open' + (k === selDay ? ' selected' : '');
+      b.setAttribute('aria-label', `${label} — ouvert`);
+      b.setAttribute('aria-pressed', k === selDay ? 'true' : 'false');
+      b.addEventListener('click', () => selectDay(k));
+    } else if (slots) {
+      b.className = 'full'; b.disabled = true; b.setAttribute('aria-label', `${label} — complet`);
+    } else {
+      b.disabled = true; b.setAttribute('aria-label', `${label} — fermé`);
+    }
+    cal.append(b);
+  }
+  if (!byDay.size) {
+    $('slot-title').textContent = 'Aucune date ouverte ce mois-ci. Consultez le mois suivant.';
+  } else if (!selDay) {
+    $('slot-title').textContent = 'Sélectionnez une date dans le calendrier';
+  }
+}
+
+function selectDay(k) {
+  selDay = k; selSlot = null;
+  $('form').hidden = true;
+  renderCal();
+  const slots = byDay.get(k) || [];
+  $('slot-title').textContent = frDate(new Date(slots[0].starts_at));
+  const box = $('slots');
+  box.innerHTML = '';
+  for (const s of slots) {
+    const t = new Date(s.starts_at);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'slot';
+    b.innerHTML = `<span class="h">${frTime(t)}</span><span class="r">${s.remaining === 0 ? 'Complet' : s.remaining === 1 ? '1 place' : s.remaining + ' places'}</span>`;
+    b.disabled = s.remaining === 0;
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => selectSlot(s, b));
+    box.append(b);
+  }
+}
+
+function selectSlot(s, btn) {
+  selSlot = s;
+  document.querySelectorAll('.slot').forEach((x) => { x.classList.remove('selected'); x.setAttribute('aria-pressed', 'false'); });
+  btn.classList.add('selected'); btn.setAttribute('aria-pressed', 'true');
+  const t = new Date(s.starts_at);
+  $('summary').textContent = `${frDate(t)}, ${frTime(t)}`;
+  const two = $('people-2');
+  two.disabled = s.remaining < 2;
+  if (two.disabled) $('form').people.value = '1';
+  updatePrice();
+  $('form-error').hidden = true;
+  $('form').hidden = false;
+  $('form').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function updatePrice() {
+  const n = Number($('form').people.value);
+  $('price').textContent = `À régler sur place, en espèces : ${n * PRICE_PER_PERSON} € (${n} × ${PRICE_PER_PERSON} €).`;
+}
+$('form').addEventListener('change', (e) => { if (e.target.name === 'people') updatePrice(); });
+
+$('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, err = $('form-error');
+  if (f.website.value) return; // robot
+  const vals = { first: f.first.value.trim(), last: f.last.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim() };
+  if (!vals.first || !vals.last || !vals.email || !f.email.checkValidity() || vals.phone.replace(/\D/g, '').length < 8) {
+    err.textContent = 'Merci de renseigner votre prénom, votre nom, une adresse e-mail valide et un numéro de téléphone.'; err.hidden = false; return;
+  }
+  if (!f.consent.checked) { err.textContent = 'Merci d’accepter l’utilisation de vos coordonnées pour gérer la réservation.'; err.hidden = false; return; }
+  const people = Number(f.people.value);
+  const btn = $('submit'); btn.disabled = true; btn.textContent = 'Réservation en cours…';
+  try {
+    await book({ slotId: selSlot.id, people, ...vals });
+    const t = new Date(selSlot.starts_at);
+    $('confirm-text').textContent = `${vals.first}, nous vous attendons le ${frDate(t)} à ${frTime(t)}, pour ${people === 1 ? 'une personne' : 'deux personnes'}.`;
+    $('form').hidden = true; $('step-slot').hidden = true;
+    $('confirm').hidden = false; $('confirm').focus();
+    f.reset();
+  } catch (ex) {
+    err.textContent = ex.message || 'La réservation n’a pas pu être enregistrée.'; err.hidden = false;
+    await load(); if (selDay && byDay.has(selDay)) selectDay(selDay);
+  } finally {
+    btn.disabled = false; btn.textContent = 'Confirmer la réservation';
+  }
+});
+
+$('again').addEventListener('click', async () => {
+  $('confirm').hidden = true; $('step-slot').hidden = false;
+  selDay = null; selSlot = null; $('slots').innerHTML = '';
+  await load();
+});
+$('prev').addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); selDay = null; $('slots').innerHTML = ''; $('form').hidden = true; load(); });
+$('next').addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); selDay = null; $('slots').innerHTML = ''; $('form').hidden = true; load(); });
+
+// Ouvre directement le premier mois qui a des dates disponibles.
+(async function init() {
+  try {
+    const slots = (await getSlots(today, maxMonth)).filter((s) => s.remaining > 0 && new Date(s.starts_at) > new Date());
+    if (slots.length) { const d = new Date(slots[0].starts_at); view = new Date(d.getFullYear(), d.getMonth(), 1); }
+  } catch { /* affichera l'erreur au chargement */ }
+  load();
+})();

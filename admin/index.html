@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration — Le Cabinet de Monsieur Vanderkoeken</title>
+<meta name="description" content="Espace d’administration">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="wordmark" href="../index.html" aria-label="Le Cabinet de Monsieur Vanderkoeken — accueil"><small>LE CABINET DE</small><span>MONSIEUR VANDERKOEKEN</span></a>
+<nav class="nav" aria-label="Navigation principale"><a href="../index.html#cabinet">Le cabinet</a><a href="../index.html#visite">La visite</a><a href="../contact/">Contact</a><a class="nav-cta" href="../reserver/">Réserver</a></nav>
+</div>
+</header>
+<main id="contenu">
+<section class="wrap page-head">
+<span class="eyebrow">Espace réservé à l’association</span>
+<h1 class="display h1">Administration</h1>
+<p class="alert alert--demo" id="demo-banner" hidden>Mode démonstration : aucune base de données n’est encore reliée. Les dates et réservations sont enregistrées uniquement dans ce navigateur.</p>
+</section>
+
+<section class="wrap" id="login-box" hidden>
+<form id="login" class="panel" style="max-width:520px">
+<div class="field"><label for="l-email">E-mail</label><input id="l-email" type="email" autocomplete="username" required></div>
+<div class="field"><label for="l-pass">Mot de passe</label><input id="l-pass" type="password" autocomplete="current-password" required></div>
+<p class="error" id="l-error" role="alert" hidden></p>
+<div><button class="btn btn--solid" type="submit">Se connecter</button></div>
+</form>
+</section>
+
+<div class="wrap admin-grid" id="app" hidden>
+<section aria-labelledby="t-open">
+<h2 class="display h3" id="t-open">Ouvrir des créneaux</h2>
+<form id="gen" class="panel">
+<div class="grid-2">
+<div class="field"><label for="g-date">Date</label><input id="g-date" type="date" required></div>
+<div class="field"><label for="g-cap">Places par créneau</label><select id="g-cap"><option value="2" selected>2</option><option value="1">1</option></select></div>
+<div class="field"><label for="g-start">Début</label><input id="g-start" type="time" value="10:00" step="1800" required></div>
+<div class="field"><label for="g-end">Fin</label><input id="g-end" type="time" value="18:00" step="1800" required></div>
+<div class="field"><label for="g-step">Durée d’un créneau</label><select id="g-step"><option value="30" selected>30 minutes</option><option value="45">45 minutes</option><option value="60">1 heure</option></select></div>
+</div>
+<p class="note" id="g-msg" style="margin:0" aria-live="polite"></p>
+<div class="btn-row"><button class="btn btn--solid" type="submit">Ouvrir cette date</button></div>
+</form>
+<form id="gen-month" class="panel">
+<p style="margin:0">Ou ouvrir d’un coup les <strong>1<sup>ers</sup> et 3<sup>es</sup> samedis</strong> d’un mois, de 10 h à 18 h :</p>
+<div class="field"><label for="m-month">Mois</label><input id="m-month" type="month" required></div>
+<p class="note" id="m-msg" style="margin:0" aria-live="polite"></p>
+<div><button class="btn" type="submit">Ouvrir les samedis du mois</button></div>
+</form>
+<div class="panel">
+<button class="link-btn" type="button" id="logout" hidden>Se déconnecter</button>
+<button class="link-btn" type="button" id="print">Imprimer la liste des réservations</button>
+</div>
+</section>
+
+<section aria-labelledby="t-days">
+<h2 class="display h3" id="t-days">Dates ouvertes et réservations</h2>
+<p class="note" id="d-empty" hidden>Aucune date ouverte à venir.</p>
+<div id="days"></div>
+</section>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="cols">
+<div class="brand"><img src="../assets/img/symbole-simple.svg" alt=""><a class="wordmark" href="../index.html"><small>LE CABINET DE</small><span>MONSIEUR VANDERKOEKEN</span></a></div>
+<div class="col"><span class="eyebrow">Nous rendre visite</span><p>Le Cabinet de Monsieur Vanderkoeken<br>15 rue de Lannoy<br>59800 Lille</p></div>
+<div class="col"><span class="eyebrow">Nous écrire</span><a href="mailto:contact@lecabinetdemonsieurv.com">contact@lecabinetdemonsieurv.com</a></div>
+</div>
+<div class="legal"><span>© Le Cabinet de Monsieur Vanderkoeken — association LABO3G</span><a href="../confidentialite/">Politique de confidentialité</a><a href="../cookies/">Cookies</a></div>
+</div>
+</footer>
+<script type="module" src="../assets/js/admin.js"></script>
+</body>
+</html>
