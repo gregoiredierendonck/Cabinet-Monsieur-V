@@ -106,9 +106,10 @@ function selectSlot(s, btn) {
   $('form').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
+const totalHtml = (n) => `<span class="lbl">Total à régler sur place</span><span class="amt">${n * PRICE_PER_PERSON} €</span>
+  <span class="how">${n} × ${PRICE_PER_PERSON} €, en espèces, le jour de la visite. Rien n’est payé en ligne.</span>`;
 function updatePrice() {
-  const n = Number($('form').people.value);
-  $('price').textContent = `À régler sur place, en espèces : ${n * PRICE_PER_PERSON} € (${n} × ${PRICE_PER_PERSON} €).`;
+  $('price').innerHTML = totalHtml(Number($('form').people.value));
 }
 $('form').addEventListener('change', (e) => { if (e.target.name === 'people') updatePrice(); });
 
@@ -127,6 +128,7 @@ $('form').addEventListener('submit', async (e) => {
     await book({ slotId: selSlot.id, people, ...vals });
     const t = new Date(selSlot.starts_at);
     $('confirm-text').textContent = `${vals.first}, nous vous attendons le ${frDate(t)} à ${frTime(t)}, pour ${people === 1 ? 'une personne' : 'deux personnes'}.`;
+    $('confirm-total').innerHTML = totalHtml(people);
     $('form').hidden = true; $('step-slot').hidden = true;
     $('confirm').hidden = false; $('confirm').focus();
     f.reset();

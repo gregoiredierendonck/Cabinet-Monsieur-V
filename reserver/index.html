@@ -24,7 +24,12 @@
 <span class="eyebrow">Réserver votre visite</span>
 <h1 class="display h1">Choisissez votre créneau</h1>
 <p class="lead">Le cabinet est ouvert les premiers et troisièmes samedis du mois (sauf juillet et août), de 10 heures à 18 heures. Chaque créneau dure 30 minutes et accueille deux personnes au maximum.</p>
-<p class="note">Prix unique de 5 € par personne, à régler sur place en espèces. Il vaut adhésion à l’association loi 1901 « LABO3G », propriétaire du Cabinet de Monsieur Vanderkoeken.</p>
+<div class="price-card" aria-label="Tarif">
+<img src="../assets/img/icons/piece.svg" alt="" width="64" height="64">
+<div><p class="price-big display">5 € <span>par personne</span></p>
+<p class="price-sub">À régler <strong>sur place, en espèces</strong>, le jour de votre visite. Aucun paiement en ligne.</p>
+<p class="note" style="margin:0">Ce montant vaut adhésion à l’association loi 1901 « LABO3G », propriétaire du Cabinet de Monsieur Vanderkoeken.</p></div>
+</div>
 <p class="alert alert--demo" id="demo-banner" hidden>Version de démonstration : les réservations sont enregistrées uniquement dans ce navigateur et ne sont pas transmises au Cabinet.</p>
 </section>
 
@@ -43,6 +48,7 @@
 <div class="form-col">
 <div id="step-slot">
 <p class="eyebrow" id="slot-title">Sélectionnez une date dans le calendrier</p>
+<p class="price-line"><img src="../assets/img/icons/piece.svg" alt="" width="28" height="28">5 € par personne · à régler sur place en espèces</p>
 <div class="slots" id="slots" style="margin-top:16px"></div>
 </div>
 
@@ -51,8 +57,8 @@
 <fieldset class="field" style="border:0;padding:0;margin:0">
 <legend>Nombre de visiteurs</legend>
 <div class="people" style="margin-top:8px">
-<label><input type="radio" name="people" value="1" checked><span>1 personne</span></label>
-<label><input type="radio" name="people" value="2" id="people-2"><span>2 personnes</span></label>
+<label><input type="radio" name="people" value="1" checked><span>1 personne<small>5 €</small></span></label>
+<label><input type="radio" name="people" value="2" id="people-2"><span>2 personnes<small>10 €</small></span></label>
 </div>
 </fieldset>
 <div class="grid-2">
@@ -63,7 +69,7 @@
 </div>
 <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 <label class="check"><input type="checkbox" name="consent" required><span>J’accepte que mes coordonnées soient utilisées uniquement pour gérer ma réservation (voir la <a href="../confidentialite/">politique de confidentialité</a>).</span></label>
-<p class="note" id="price"></p>
+<div class="total" id="price" aria-live="polite"></div>
 <p class="error" id="form-error" role="alert" hidden></p>
 <div><button class="btn btn--solid" type="submit" id="submit">Confirmer la réservation</button></div>
 </form>
@@ -72,7 +78,8 @@
 <img src="../assets/img/symbole.svg" alt="">
 <h2 class="display h3">Votre visite est réservée</h2>
 <p id="confirm-text" style="margin:0"></p>
-<p class="note" style="margin:0">Paiement sur place, en espèces. Merci de vous présenter quelques minutes avant l’heure au 15 rue de Lannoy, 59800 Lille. En cas d’empêchement, prévenez-nous à <a href="mailto:contact@lecabinetdemonsieurv.com">contact@lecabinetdemonsieurv.com</a>.</p>
+<div class="total" id="confirm-total"></div>
+<p class="note" style="margin:0">Merci de vous présenter quelques minutes avant l’heure au 15 rue de Lannoy, 59800 Lille. En cas d’empêchement, prévenez-nous à <a href="mailto:contact@lecabinetdemonsieurv.com">contact@lecabinetdemonsieurv.com</a>.</p>
 <button class="btn" type="button" id="again">Faire une autre réservation</button>
 </div>
 </div>
