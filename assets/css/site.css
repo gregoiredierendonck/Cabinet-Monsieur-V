@@ -308,24 +308,4 @@ body:has(dialog[open]) { overflow: hidden; }
 .logo--fx .fx-canvas { position: absolute; pointer-events: none; z-index: 5; }
 .logo--fx .wordmark.fx-run > small, .logo--fx .wordmark.fx-run > span { color: transparent; -webkit-text-stroke-color: transparent; }
 @media (max-width: 720px) { .price-band .price-note { padding-left: 0; } }
-
-/* Bandeau tarif : une seule ligne de texte courant */
-.price-band { padding: 6px 0; gap: 0 12px; }
-.price-band img { width: 26px; height: 26px; }
-.price-band .price-sub { flex: 1 1 300px; font-size: 15px; line-height: 1.35; }
-.price-band .price-amount::after { content: " · "; }
-.price-band .price-note { padding-left: 38px; line-height: 1.25; }
-
-/* Effet « éclat en pixels » au survol du nom du site */
-.fx-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-.logo--fx .wordmark { transition: letter-spacing .35s ease; }
-@keyframes pixel-burst { 0% { filter: none; } 12% { filter: url(#px1); } 26% { filter: url(#px2); } 42% { filter: url(#px3); } 62% { filter: url(#px2); } 80% { filter: url(#px1); } 100% { filter: none; } }
-.logo--fx:hover .wordmark, .logo--fx:focus-visible .wordmark { animation: pixel-burst .75s steps(1, end); }
-.logo--fx:hover .wordmark small, .logo--fx:focus-visible .wordmark small { letter-spacing: .4em; }
-.logo--fx:hover .wordmark span, .logo--fx:focus-visible .wordmark span { letter-spacing: .3em; }
-.logo--fx .wordmark small, .logo--fx .wordmark span { transition: letter-spacing .35s ease; }
-@media (prefers-reduced-motion: reduce) {
-  .logo--fx:hover .wordmark, .logo--fx:focus-visible .wordmark { animation: none; }
-  .logo--fx .wordmark small, .logo--fx .wordmark span { transition: none; }
-}
-@media (max-width: 720px) { .price-band .price-note { padding-left: 0; } }
+.logo--fx:hover { opacity: 1; }
