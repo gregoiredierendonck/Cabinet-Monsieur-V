@@ -1,5 +1,5 @@
 import { DEMO, adminSession, adminLogin, adminLogout, adminList, adminCreateSlots, adminSetOpen, adminDeleteSlots, adminCancelBooking,
-  buildSlotTimes, firstAndThirdSaturdays, ymd, frDate, frTime } from './store.js?v=5';
+  buildSlotTimes, firstAndThirdSaturdays, ymd, frDate, frTime } from './store.js?v=6';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
