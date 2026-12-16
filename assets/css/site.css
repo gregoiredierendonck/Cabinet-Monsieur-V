@@ -303,6 +303,19 @@ body:has(dialog[open]) { overflow: hidden; }
 .price-band .price-amount::after { content: " · "; }
 .price-band .price-note { padding-left: 38px; line-height: 1.25; }
 
+/* Effet « explosion en pixels » au survol du nom du site (assets/js/logo-fx.js) */
+.logo--fx .wordmark { position: relative; }
+.logo--fx .fx-canvas { position: absolute; pointer-events: none; z-index: 5; }
+.logo--fx .wordmark.fx-run > small, .logo--fx .wordmark.fx-run > span { color: transparent; -webkit-text-stroke-color: transparent; }
+@media (max-width: 720px) { .price-band .price-note { padding-left: 0; } }
+
+/* Bandeau tarif : une seule ligne de texte courant */
+.price-band { padding: 6px 0; gap: 0 12px; }
+.price-band img { width: 26px; height: 26px; }
+.price-band .price-sub { flex: 1 1 300px; font-size: 15px; line-height: 1.35; }
+.price-band .price-amount::after { content: " · "; }
+.price-band .price-note { padding-left: 38px; line-height: 1.25; }
+
 /* Effet « éclat en pixels » au survol du nom du site */
 .fx-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .logo--fx .wordmark { transition: letter-spacing .35s ease; }

@@ -1,5 +1,5 @@
-import { DEMO, getSlots, book, ymd, frDate, frTime } from './store.js?v=7';
-import { PRICE_PER_PERSON } from './config.js?v=7';
+import { DEMO, getSlots, book, ymd, frDate, frTime } from './store.js?v=8';
+import { PRICE_PER_PERSON } from './config.js?v=8';
 
 const $ = (id) => document.getElementById(id);
 const DOW = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'];
