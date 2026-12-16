@@ -46,9 +46,12 @@ h1, h2, h3 { margin: 0; }
 /* En-tête */
 .site-header { border-bottom: 1px solid #e4e4e4; }
 .site-header .bar { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; padding-top: 28px; padding-bottom: 28px; }
-.wordmark { display: flex; flex-direction: column; gap: 2px; font-family: var(--display); letter-spacing: .22em; line-height: 1.15; text-decoration: none; }
-.wordmark small { font-size: 10px; }
-.wordmark span { font-size: 13px; -webkit-text-stroke: .5px currentColor; }
+.wordmark { --s: 10px; --b: 13px; --g: calc(var(--b) * .38); display: flex; flex-direction: column; gap: 0; font-family: var(--display); letter-spacing: .22em; line-height: 1; text-decoration: none; }
+.wordmark small { font-size: var(--s); line-height: 1; }
+.wordmark span { font-size: var(--b); line-height: 1; -webkit-text-stroke: .5px currentColor; }
+/* Espaces visibles égaux entre les trois lignes (mesurés sur les capitales Marcellus : haut à .135em, ligne de base à .86em) */
+.wordmark small + span { margin-top: calc(var(--g) - .14 * var(--s) - .135 * var(--b)); }
+.wordmark span + span { margin-top: calc(var(--g) - .275 * var(--b)); }
 .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 36px; }
 .nav a { font-family: var(--display); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; padding: 12px 0; }
 .nav a[aria-current="page"] { border-bottom: 1px solid var(--ink); }
@@ -237,15 +240,14 @@ h1, h2, h3 { margin: 0; }
 /* Logo (en-tête et pied de page) */
 .logo { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); }
 .logo img { width: 30px; height: auto; flex: none; }
-.logo .wordmark { gap: 3px; line-height: 1.05; }
-.logo .wordmark small { font-size: 10px; letter-spacing: .3em; }
-.logo .wordmark span { font-size: 17px; letter-spacing: .2em; -webkit-text-stroke: .6px currentColor; }
+.logo .wordmark { --s: 10px; --b: 17px; }
+.logo .wordmark small { letter-spacing: .3em; }
+.logo .wordmark span { letter-spacing: .2em; -webkit-text-stroke: .6px currentColor; }
 .site-footer .brand .logo img { width: 40px; }
 @media (max-width: 720px) {
   .logo { gap: 10px; }
   .logo img { width: 22px; }
-  .logo .wordmark small { font-size: 8px; }
-  .logo .wordmark span { font-size: 13px; }
+  .logo .wordmark { --s: 8px; --b: 13px; }
 }
 
 /* Bandeau tarif compact */
